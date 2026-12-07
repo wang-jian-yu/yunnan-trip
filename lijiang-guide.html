@@ -879,7 +879,7 @@
         <p style="margin:0; font-size:0.95rem;">
           <strong data-editable data-path="transport.route">大理 (2d) ➔ 丽江 (3d)</strong>
         </p>
-        <p style="margin:6px 0 0; color:var(--text-muted); font-size:0.9rem;" data-editable data-path="transport.detail">
+        <p style="margin:6px 0 0; color:var(--text-muted); font-size:0.9rem; white-space:pre-line;" data-editable data-path="transport.detail">
           高铁约 2h / 票价 61元
         </p>
       </div>
@@ -1032,20 +1032,20 @@
       },
       {
         "day": "Day 7 · 12.18",
-        "title": "梅里雪山日照金山 ➔ 回独克宗",
-        "summary": "凌晨出发(车程3~4h)看梅里日照金山｜午后返回独克宗休整补觉买手信｜7天版晚班机返深，8天版宿一晚再回",
+        "title": "梅里雪山日照金山 ➔ 傍晚动车回丽江站",
+        "summary": "凌晨出发(车程3~4h)看梅里日照金山｜午后回独克宗拿行李买手信｜傍晚动车(1h20m)回丽江站住高铁站附近",
         "target": "spot-spots-6"
       },
       {
         "day": "Day 8 · 12.19",
-        "title": "8天版休整补逛 ➔ 返程深圳",
-        "summary": "睡到自然醒补觉｜可动车1h20m回丽江逛文海村/忠义市场买特产，从容乘机飞回深圳",
+        "title": "丽江三义机场 09:30 ✈️ 深圳",
+        "summary": "07:20–07:30 从丽江高铁站附近出发(约20~23km/25min)赴三义机场，乘 09:30 航班飞回深圳",
         "target": "spot-extraSpots-0"
       }
     ],
     "transport": {
-      "route": "12.12 深圳 ✈️ 丽江 ➔ 香格里拉 🚄 丽江站 ✈️ 深圳（7~8天）",
-      "detail": "去程：12.12 22:00 落地三义机场→古城 28.6km(30~40min)；跨城：丽江⇄香格里拉动车约 1h20m(去程选F座看虎跳峡)；返程衔接：香格里拉坐动车前一天傍晚回「丽江站」并住高铁站附近（下车即入住、吃饭方便），次日 07:20–07:30 打车约 20~23km(25min) 赴三义机场赶 09:30 飞深圳航班"
+      "route": "12.12 深圳 ✈️ 丽江 ➔ 香格里拉 🚄 丽江站 ✈️ 深圳（12.19 返程）",
+      "detail": "去程：12.12 22:00 落地三义机场→古城 28.6km(30~40min)\n跨城：丽江⇄香格里拉动车约 1h20m（去程选F座看虎跳峡）\n回程：12.18 傍晚动车回「丽江站」住高铁站附近；12.19 07:20–07:30 打车 20~23km(25min) 赴三义机场赶 09:30 飞深圳航班"
     },
     "accommodation": {
       "note": "Day 1–4 住丽江古城忠义市场附近；Day 5–6 住香格里拉独克宗古城附近；返程前一晚住丽江高铁站（丽江站）附近",
@@ -1419,26 +1419,26 @@
     ],
     "extraSpots": [
       {
-        "tag": "Day 8 · 12.19 机动返程",
-        "name": "8天版从容返程日（补觉 / 丽江文海村）",
-        "img": "assets/lijiang_hd/dukezong.jpg",
+        "tag": "Day 8 · 12.19 周六",
+        "name": "丽江三义机场 09:30 ✈️ 返回深圳",
+        "img": "assets/lijiang_hd/lijiang_night.jpg",
         "galleryTabs": [
           {
-            "name": "丽江文海村",
+            "name": "丽江文海村（备选）",
             "photos": [
-              { "src": "assets/gallery_more/wenhai_lake.jpg", "caption": "丽江小众秘境文海村：高山湖泊草甸倒映玉龙雪山日落" }
+              { "src": "assets/gallery_more/wenhai_lake.jpg", "caption": "丽江小众秘境文海村：高山湖泊草甸倒映玉龙雪山日落（留给下次）" }
             ]
           },
           {
             "name": "独克宗慢生活",
             "photos": [
-              { "src": "assets/lijiang_hd/dukezong.jpg", "caption": "睡到自然醒逛逛古城买手信，从容踏上返深航班" }
+              { "src": "assets/lijiang_hd/dukezong.jpg", "caption": "香格里拉美好回忆，从容踏上返深航班" }
             ]
           }
         ],
         "items": [
-          "Day 7 凌晨看梅里雪山较耗体力，8 天版把 Day 8 留作睡到自然醒 + 动车 1h20m 回丽江取寄存行李、逛文海村/忠义市场买特产后从容飞回深圳",
-          "深度徒步延伸备注：若以后单独安排 4-5 天玩香格里拉，还可延伸「雨崩徒步」（尼农线进村实测约 6-8h，村内神瀑线适合新手）"
+          "07:20–07:30 从丽江高铁站附近酒店出发，打车约 20~23km（25 min）走机场高速直达三义机场",
+          "08:00 左右抵达航站楼办理托运安检，乘坐 09:30 航班飞回深圳，圆满结束云南之旅！"
         ]
       }
     ]
@@ -1446,7 +1446,7 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "lijiang_guide_data_v21";
+    const STORAGE_KEY = "lijiang_guide_data_v22";
     let isEditMode = false;
     let guideData = loadData();
 
