@@ -804,7 +804,7 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
     }
 
-    .yulong-collapse {
+    .yulong-collapse, .module-collapse {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
@@ -812,22 +812,26 @@
       transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, margin-top 0.3s ease;
     }
 
-    .yulong-collapse.open {
+    .yulong-collapse.open, .module-collapse.open {
       grid-template-rows: 1fr;
       opacity: 1;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
-    .yulong-collapse-inner {
+    .yulong-collapse-inner, .module-collapse-inner {
       overflow: hidden;
     }
 
-    #toggleYulongBtn .chevron {
+    .module-collapse.open > .module-collapse-inner {
+      overflow: visible;
+    }
+
+    .collapse-btn .chevron, #toggleYulongBtn .chevron {
       display: inline-block;
       transition: transform 0.3s ease;
     }
 
-    #toggleYulongBtn.open .chevron {
+    .collapse-btn.open .chevron, #toggleYulongBtn.open .chevron {
       transform: rotate(180deg);
     }
 
@@ -950,18 +954,25 @@
       <p style="margin:0; font-size:0.78rem; color:var(--text-muted);">点击任意一天可快速定位到右侧详细攻略</p>
       <div class="mt-list" id="masterTimelineList"></div>
       <div class="mt-nav">
-        <a href="#sec-overview">交通住宿</a>
-        <a href="#sec-weather">实时天气</a>
-        <a href="#sec-spots">全部景点详情</a>
-        <a href="#sec-yulong" onclick="expandYulongTimeline()">雪山时间轴</a>
-        <a href="#sec-checklist">物品清单</a>
+        <a href="#sec-overview" onclick="toggleModule('overview', true)">交通住宿</a>
+        <a href="#sec-weather" onclick="toggleModule('weather', true)">实时天气</a>
+        <a href="#sec-spots" onclick="toggleModule('spots', true)">全部景点详情</a>
+        <a href="#sec-yulong" onclick="toggleModule('yulong', true)">雪山时间轴</a>
+        <a href="#sec-checklist" onclick="toggleModule('checklist', true)">物品清单</a>
         <span class="food-pill" id="avoidFoodPill" tabindex="0" onclick="this.classList.toggle('open')">🚫 美食避雷</span>
       </div>
     </aside>
 
     <main class="container">
       <!-- 1. 交通与住宿总览 -->
-      <section class="overview-grid" id="sec-overview">
+      <section id="sec-overview">
+        <div class="section-header" style="margin-bottom:0;">
+          <h2 class="section-title" style="cursor:pointer;" onclick="toggleModule('overview')">🧭 交通衔接 · 住宿便签 · 核心提醒</h2>
+          <button class="collapse-btn open" id="btn-overview" onclick="toggleModule('overview')"><span class="chevron">▾</span> <span class="label">收起</span></button>
+        </div>
+        <div id="body-overview" class="module-collapse open">
+          <div class="module-collapse-inner">
+            <div class="overview-grid">
       <div class="card">
         <div class="section-header">
           <h2 class="section-title">🚄 交通衔接</h2>
@@ -993,42 +1004,59 @@
         <ul class="spot-list" id="alertsList"></ul>
         <button class="edit-only" style="margin-top:8px;" onclick="addAlert()">+ 添加提醒</button>
       </div>
-    </section>
+            </div>
+          </div>
+        </div>
+      </section>
 
     <!-- 1.5 每日行程 × 实时天气预报视图 -->
     <section class="card" id="sec-weather">
-      <div class="section-header" style="margin-bottom:12px;">
-        <div>
+      <div class="section-header" style="margin-bottom:0;">
+        <div style="cursor:pointer;" onclick="toggleModule('weather')">
           <h2 class="section-title">🌤️ 每日所在地点 × 实时天气预报（12.12 - 12.19）</h2>
           <span id="weatherStatus" style="font-size:0.78rem; color:var(--text-muted);">正在拉取 Open-Meteo 最新气象预报...</span>
         </div>
-        <button onclick="fetchWeatherForecast(true)">🔄 刷新预报</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button onclick="fetchWeatherForecast(true)">🔄 刷新预报</button>
+          <button class="collapse-btn open" id="btn-weather" onclick="toggleModule('weather')"><span class="chevron">▾</span> <span class="label">收起</span></button>
+        </div>
       </div>
-      <div class="weather-grid" id="weatherGrid"></div>
+      <div id="body-weather" class="module-collapse open">
+        <div class="module-collapse-inner">
+          <div class="weather-grid" id="weatherGrid"></div>
+        </div>
+      </div>
     </section>
 
     <!-- 2. 全程核心景点详情（丽江 + 香格里拉平等展开） -->
     <section id="sec-spots">
-      <div class="section-header">
-        <h2 class="section-title">📍 每日核心景点详情（丽江 + 香格里拉全览）</h2>
-        <button class="edit-only primary" onclick="addSpotCard('spots')">+ 新增景点卡片</button>
+      <div class="section-header" style="margin-bottom:0;">
+        <h2 class="section-title" style="cursor:pointer;" onclick="toggleModule('spots')">📍 每日核心景点详情（丽江 + 香格里拉全览）</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="edit-only primary" onclick="addSpotCard('spots')">+ 新增景点卡片</button>
+          <button class="collapse-btn open" id="btn-spots" onclick="toggleModule('spots')"><span class="chevron">▾</span> <span class="label">收起</span></button>
+        </div>
       </div>
-      <div class="cards-grid" id="spotsGrid"></div>
+      <div id="body-spots" class="module-collapse open">
+        <div class="module-collapse-inner">
+          <div class="cards-grid" id="spotsGrid"></div>
+        </div>
+      </div>
     </section>
 
     <!-- 3. 玉龙雪山一日游精确时间轴 -->
     <section class="card" id="sec-yulong">
       <div class="section-header" style="margin-bottom:0;">
-        <h2 class="section-title" style="cursor:pointer;" onclick="toggleYulongTimeline()">⏱️ 玉龙雪山一日游 · 精确时间轴（5:55 - 18:30 全程24步）</h2>
+        <h2 class="section-title" style="cursor:pointer;" onclick="toggleModule('yulong')">⏱️ 玉龙雪山一日游 · 精确时间轴（5:55 - 18:30 全程24步）</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <button onclick="toggleRefImage()">🖼️ 对比原图时间线</button>
           <button class="edit-only primary" onclick="addTimelineStep()">+ 新增时间节点</button>
-          <button id="toggleYulongBtn" onclick="toggleYulongTimeline()"><span class="chevron">▾</span> <span class="label">展开</span></button>
+          <button class="collapse-btn" id="btn-yulong" onclick="toggleModule('yulong')"><span class="chevron">▾</span> <span class="label">展开</span></button>
         </div>
       </div>
 
-      <div id="yulongBody" class="yulong-collapse">
-        <div class="yulong-collapse-inner">
+      <div id="body-yulong" class="module-collapse">
+        <div class="module-collapse-inner">
           <div id="refImageContainer" class="ref-image-wrap" style="display:none; margin-bottom:16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
             <img src="assets/yulong_timeline_1.jpg" alt="玉龙雪山时间线（上午 5:55-10:28）" onclick="openImgPreview(this.src, this.alt)" />
             <img src="assets/yulong_timeline_2.jpg" alt="玉龙雪山时间线（午后 10:58-18:30）" onclick="openImgPreview(this.src, this.alt)" />
@@ -1042,26 +1070,40 @@
     <!-- 4. 随身物品清单 + 后续可扩展景点 -->
     <section class="bottom-grid" id="sec-checklist">
       <div class="blue-note">
-        <div class="section-header">
-          <h2 class="section-title">🎒 出行物品核对清单</h2>
-          <span class="badge" id="checklistProgress">0 / 0</span>
+        <div class="section-header" style="margin-bottom:0;">
+          <h2 class="section-title" style="cursor:pointer;" onclick="toggleModule('checklist')">🎒 出行物品核对清单</h2>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="badge" id="checklistProgress">0 / 0</span>
+            <button class="collapse-btn open" id="btn-checklist" onclick="toggleModule('checklist')"><span class="chevron">▾</span> <span class="label">收起</span></button>
+          </div>
         </div>
-        <ul class="checklist-items" id="checklistUl"></ul>
-        <div class="edit-only" style="margin-top:10px; gap:6px; width:100%;">
-          <input id="newCheckInput" type="text" placeholder="新增物品..." style="flex:1; padding:6px 10px; border:1px solid #93c5fd; border-radius:6px;" />
-          <button onclick="addChecklistItem()">添加</button>
+        <div id="body-checklist" class="module-collapse open">
+          <div class="module-collapse-inner">
+            <ul class="checklist-items" id="checklistUl"></ul>
+            <div class="edit-only" style="margin-top:10px; gap:6px; width:100%;">
+              <input id="newCheckInput" type="text" placeholder="新增物品..." style="flex:1; padding:6px 10px; border:1px solid #93c5fd; border-radius:6px;" />
+              <button onclick="addChecklistItem()">添加</button>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="section-header">
-          <h2 class="section-title">✨ 备选 / 待加新景点（随时可扩展）</h2>
-          <button class="edit-only primary" onclick="addSpotCard('extraSpots')">+ 添加新景点</button>
+        <div class="section-header" style="margin-bottom:0;">
+          <h2 class="section-title" style="cursor:pointer;" onclick="toggleModule('extra')">✨ 返程 / 备选景点（随时可扩展）</h2>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="edit-only primary" onclick="addSpotCard('extraSpots')">+ 添加新景点</button>
+            <button class="collapse-btn open" id="btn-extra" onclick="toggleModule('extra')"><span class="chevron">▾</span> <span class="label">收起</span></button>
+          </div>
         </div>
-        <p style="margin:0 0 14px; font-size:0.88rem; color:var(--text-muted);">
-          上面已将 12.12 出发的丽江与香格里拉 7~8 天行程全部平等展开；这里预留给你继续补充其他目的地（如：泸沽湖、梅里雪山、文海村等）。开启“编辑模式”或直接发链接给我即可添加。
-        </p>
-        <div class="cards-grid" id="extraSpotsGrid"></div>
+        <div id="body-extra" class="module-collapse open">
+          <div class="module-collapse-inner">
+            <p style="margin:0 0 14px; font-size:0.88rem; color:var(--text-muted);">
+              上面已将 12.12 出发的丽江与香格里拉 7~8 天行程全部平等展开；这里预留给你继续补充其他目的地（如：泸沽湖、梅里雪山、文海村等）。开启“编辑模式”或直接发链接给我即可添加。
+            </p>
+            <div class="cards-grid" id="extraSpotsGrid"></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1768,10 +1810,16 @@
       if (triggerEl) triggerEl.classList.add("active");
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-        el.classList.remove("highlight-flash");
-        void el.offsetWidth;
-        el.classList.add("highlight-flash");
+        const parentCollapse = el.closest(".module-collapse");
+        if (parentCollapse && parentCollapse.id.startsWith("body-")) {
+          toggleModule(parentCollapse.id.replace("body-", ""), true);
+        }
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.classList.remove("highlight-flash");
+          void el.offsetWidth;
+          el.classList.add("highlight-flash");
+        }, 60);
       }
     }
 
@@ -1899,22 +1947,21 @@
       saveData(); renderAll();
     }
 
-    function toggleYulongTimeline(forceOpen) {
-      const body = document.getElementById("yulongBody");
-      const btn = document.getElementById("toggleYulongBtn");
+    function toggleModule(name, forceOpen) {
+      const body = document.getElementById("body-" + name);
+      const btn = document.getElementById("btn-" + name);
+      if (!body) return;
       const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !body.classList.contains("open");
       body.classList.toggle("open", shouldOpen);
-      btn.classList.toggle("open", shouldOpen);
-      const label = btn.querySelector(".label");
-      if (label) label.textContent = shouldOpen ? "收起" : "展开";
-    }
-
-    function expandYulongTimeline() {
-      toggleYulongTimeline(true);
+      if (btn) {
+        btn.classList.toggle("open", shouldOpen);
+        const label = btn.querySelector(".label");
+        if (label) label.textContent = shouldOpen ? "收起" : "展开";
+      }
     }
 
     function toggleRefImage() {
-      toggleYulongTimeline(true);
+      toggleModule("yulong", true);
       const wrap = document.getElementById("refImageContainer");
       wrap.style.display = wrap.style.display === "none" ? "grid" : "none";
     }
