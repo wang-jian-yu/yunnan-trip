@@ -87,33 +87,45 @@
     }
 
     button {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      border: 1px solid rgba(203, 213, 225, 0.75);
+      background: #ffffff;
+      color: #334155;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: all 0.16s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
+      -webkit-tap-highlight-color: transparent;
     }
 
     button:hover {
-      background: var(--surface-soft);
-      border-color: #cbd5e1;
+      background: #f8fafc;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+
+    button:active {
+      transform: scale(0.96);
     }
 
     button.primary {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
     }
 
     button.primary:hover {
       background: #1d4ed8;
+      color: #fff;
     }
 
     button.active-edit {
@@ -122,16 +134,41 @@
       color: #92400e;
     }
 
+    button.collapse-btn {
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      box-shadow: none;
+    }
+
+    button.collapse-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .blue-note button.collapse-btn {
+      background: rgba(255, 255, 255, 0.72);
+      color: #0369a1;
+    }
+
+    .blue-note button.collapse-btn:hover {
+      background: #ffffff;
+    }
+
     button.danger-ghost {
       border: none;
       background: transparent;
       color: var(--danger);
-      padding: 2px 6px;
-      font-size: 0.8rem;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      box-shadow: none;
     }
 
     button.danger-ghost:hover {
       background: #fee2e2;
+      color: #dc2626;
     }
 
     /* Two-column Page Layout with Left Master Timeline */
@@ -260,6 +297,46 @@
       .master-timeline {
         position: static;
         max-height: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .brand h1 {
+        font-size: 1.02rem;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .save-status {
+        display: none;
+      }
+      .page-layout {
+        margin: 14px auto;
+        padding: 0 12px 48px;
+        gap: 16px;
+      }
+      .card, .blue-note, .master-timeline {
+        padding: 14px;
+        border-radius: 12px;
+      }
+      .section-title {
+        font-size: 0.96rem;
+      }
+      button {
+        padding: 5px 10px;
+        font-size: 0.76rem;
+      }
+      button.collapse-btn {
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        font-size: 0.9rem;
+      }
+      button.collapse-btn .label {
+        display: none;
       }
     }
 
