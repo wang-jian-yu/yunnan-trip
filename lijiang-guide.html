@@ -36,11 +36,7 @@
 
     /* Top Toolbar */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 12px 24px;
       display: flex;
@@ -184,7 +180,7 @@
 
     .master-timeline {
       position: sticky;
-      top: 76px;
+      top: 20px;
       overflow: visible;
       z-index: 60;
       background: var(--surface);
@@ -838,7 +834,7 @@
     }
 
     .spot-card, section[id] {
-      scroll-margin-top: 84px;
+      scroll-margin-top: 20px;
     }
 
     @keyframes flashRing {
