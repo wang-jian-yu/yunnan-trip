@@ -850,14 +850,11 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .weather-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1);
+      border-color: #cbd5e1;
     }
 
     .weather-card.freeze {
@@ -2029,7 +2026,7 @@
           const dIdx = daily?.time ? daily.time.indexOf(item.date) : -1;
           if (dIdx === -1) {
             return `
-              <div class="weather-card" onclick="jumpToTarget('${item.target}')">
+              <div class="weather-card">
                 <div class="w-top"><span>Day ${idx + 1}</span><span>${item.label}</span></div>
                 <div class="w-loc">📍 ${item.place}</div>
                 <div style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">暂超出16天预报范围</div>
@@ -2045,7 +2042,7 @@
           const isFreeze = tmin <= 0;
 
           return `
-            <div class="weather-card ${isFreeze ? "freeze" : ""}" onclick="jumpToTarget('${item.target}')" title="点击跳转到当天行程详情">
+            <div class="weather-card ${isFreeze ? "freeze" : ""}">
               <div class="w-top"><span>Day ${idx + 1}</span><span>${item.label}</span></div>
               <div class="w-loc">📍 ${item.place}</div>
               <div class="w-main">
@@ -2061,7 +2058,7 @@
           `;
         }).join("");
 
-        statusEl.textContent = `实时预报已更新（${new Date().toLocaleTimeString()} · 数据源 Open-Meteo · 点击卡片跳转当天攻略）`;
+        statusEl.textContent = `实时预报已更新（${new Date().toLocaleTimeString()} · 数据源 Open-Meteo）`;
       } catch (err) {
         statusEl.textContent = "实时天气加载失败，请检查网络后点击右上角“刷新预报”重试";
         grid.innerHTML = `<div style="grid-column:1/-1; font-size:0.85rem; color:var(--text-muted);">无法连接 Open-Meteo 气象服务（${escapeHtml(err.message)}）</div>`;
