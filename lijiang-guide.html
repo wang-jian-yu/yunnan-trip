@@ -831,6 +831,95 @@
       transform: rotate(180deg);
     }
 
+    /* Weather Forecast Strip */
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .weather-card {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .weather-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1);
+    }
+
+    .weather-card.freeze {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border-color: #bfdbfe;
+    }
+
+    .w-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .w-loc {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .w-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 2px;
+    }
+
+    .w-icon {
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .w-temp {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .w-temp .tmin {
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    .w-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .w-sunrise {
+      font-size: 0.74rem;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-top: 2px;
+      text-align: center;
+      font-weight: 500;
+    }
+
     @media print {
       .topbar, .edit-only, button { display: none !important; }
       body { background: #fff; }
@@ -862,6 +951,7 @@
       <div class="mt-list" id="masterTimelineList"></div>
       <div class="mt-nav">
         <a href="#sec-overview">交通住宿</a>
+        <a href="#sec-weather">实时天气</a>
         <a href="#sec-spots">全部景点详情</a>
         <a href="#sec-yulong" onclick="expandYulongTimeline()">雪山时间轴</a>
         <a href="#sec-checklist">物品清单</a>
@@ -903,6 +993,18 @@
         <ul class="spot-list" id="alertsList"></ul>
         <button class="edit-only" style="margin-top:8px;" onclick="addAlert()">+ 添加提醒</button>
       </div>
+    </section>
+
+    <!-- 1.5 每日行程 × 实时天气预报视图 -->
+    <section class="card" id="sec-weather">
+      <div class="section-header" style="margin-bottom:12px;">
+        <div>
+          <h2 class="section-title">🌤️ 每日所在地点 × 实时天气预报（12.12 - 12.19）</h2>
+          <span id="weatherStatus" style="font-size:0.78rem; color:var(--text-muted);">正在拉取 Open-Meteo 最新气象预报...</span>
+        </div>
+        <button onclick="fetchWeatherForecast(true)">🔄 刷新预报</button>
+      </div>
+      <div class="weather-grid" id="weatherGrid"></div>
     </section>
 
     <!-- 2. 全程核心景点详情（丽江 + 香格里拉平等展开） -->
@@ -1834,7 +1936,93 @@
         .replace(/"/g, "&quot;");
     }
 
+    // =========================================================
+    // 实时天气预报视图（Open-Meteo 16天免费气象 API）
+    // =========================================================
+    const TRIP_WEATHER_DAYS = [
+      { date: "2026-12-12", label: "12.12 周六", place: "丽江古城", locIdx: 0, target: "spot-spots-0", highlightSunrise: false },
+      { date: "2026-12-13", label: "12.13 周日", place: "丽江古城·木府", locIdx: 0, target: "spot-spots-1", highlightSunrise: false },
+      { date: "2026-12-14", label: "12.14 周一", place: "束河·白沙", locIdx: 0, target: "spot-spots-2", highlightSunrise: false },
+      { date: "2026-12-15", label: "12.15 周二", place: "玉龙雪山", locIdx: 1, target: "spot-spots-3", highlightSunrise: true },
+      { date: "2026-12-16", label: "12.16 周三", place: "香格里拉·独克宗", locIdx: 2, target: "spot-spots-4", highlightSunrise: false },
+      { date: "2026-12-17", label: "12.17 周四", place: "普达措·纳帕海", locIdx: 2, target: "spot-spots-5", highlightSunrise: false },
+      { date: "2026-12-18", label: "12.18 周五", place: "梅里雪山·飞来寺", locIdx: 3, target: "spot-spots-6", highlightSunrise: true },
+      { date: "2026-12-19", label: "12.19 周六", place: "丽江三义机场", locIdx: 0, target: "spot-extraSpots-0", highlightSunrise: false }
+    ];
+
+    function decodeWmoWeather(code) {
+      if (code === 0) return { icon: "☀️", text: "晴朗" };
+      if (code === 1) return { icon: "🌤️", text: "大部晴朗" };
+      if (code === 2) return { icon: "⛅", text: "多云" };
+      if (code === 3) return { icon: "☁️", text: "阴天" };
+      if (code === 45 || code === 48) return { icon: "🌫️", text: "有雾" };
+      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { icon: "🌧️", text: "有雨" };
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: "❄️", text: "降雪" };
+      if ([95, 96, 99].includes(code)) return { icon: "⛈️", text: "雷阵雨" };
+      return { icon: "🌤️", text: "晴间多云" };
+    }
+
+    async function fetchWeatherForecast(isManual = false) {
+      const grid = document.getElementById("weatherGrid");
+      const statusEl = document.getElementById("weatherStatus");
+      if (!grid || !statusEl) return;
+
+      statusEl.textContent = isManual ? "正在重新拉取最新气象预报..." : "正在拉取 Open-Meteo 实时天气预报...";
+      // 0: 丽江古城, 1: 玉龙雪山, 2: 香格里拉独克宗, 3: 梅里飞来寺
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=26.8755,27.0984,27.8105,28.4570&longitude=100.2328,100.1767,99.7076,98.8960&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise&timezone=Asia%2FShanghai&forecast_days=16";
+
+      try {
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const raw = await resp.json();
+        const locs = Array.isArray(raw) ? raw : [raw];
+
+        grid.innerHTML = TRIP_WEATHER_DAYS.map((item, idx) => {
+          const daily = locs[item.locIdx]?.daily;
+          const dIdx = daily?.time ? daily.time.indexOf(item.date) : -1;
+          if (dIdx === -1) {
+            return `
+              <div class="weather-card" onclick="jumpToTarget('${item.target}')">
+                <div class="w-top"><span>Day ${idx + 1}</span><span>${item.label}</span></div>
+                <div class="w-loc">📍 ${item.place}</div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">暂超出16天预报范围</div>
+              </div>
+            `;
+          }
+          const w = decodeWmoWeather(daily.weather_code[dIdx]);
+          const tmax = Math.round(daily.temperature_2m_max[dIdx]);
+          const tmin = Math.round(daily.temperature_2m_min[dIdx]);
+          const rain = daily.precipitation_probability_max?.[dIdx] ?? 0;
+          const sunriseRaw = daily.sunrise?.[dIdx] || "";
+          const sunriseTime = sunriseRaw.includes("T") ? sunriseRaw.split("T")[1].slice(0, 5) : "";
+          const isFreeze = tmin <= 0;
+
+          return `
+            <div class="weather-card ${isFreeze ? "freeze" : ""}" onclick="jumpToTarget('${item.target}')" title="点击跳转到当天行程详情">
+              <div class="w-top"><span>Day ${idx + 1}</span><span>${item.label}</span></div>
+              <div class="w-loc">📍 ${item.place}</div>
+              <div class="w-main">
+                <span class="w-icon">${w.icon}</span>
+                <span class="w-temp">${tmax}° / <span class="tmin">${tmin}°</span></span>
+              </div>
+              <div class="w-meta">
+                <span>${w.text}</span>
+                <span>💧 ${rain}%</span>
+              </div>
+              ${item.highlightSunrise && sunriseTime ? `<div class="w-sunrise">🌅 日出 ${sunriseTime}</div>` : (isFreeze ? `<div class="w-sunrise" style="background:#dbeafe; color:#1d4ed8;">❄️ 夜间零下注意保暖</div>` : "")}
+            </div>
+          `;
+        }).join("");
+
+        statusEl.textContent = `实时预报已更新（${new Date().toLocaleTimeString()} · 数据源 Open-Meteo · 点击卡片跳转当天攻略）`;
+      } catch (err) {
+        statusEl.textContent = "实时天气加载失败，请检查网络后点击右上角“刷新预报”重试";
+        grid.innerHTML = `<div style="grid-column:1/-1; font-size:0.85rem; color:var(--text-muted);">无法连接 Open-Meteo 气象服务（${escapeHtml(err.message)}）</div>`;
+      }
+    }
+
     renderAll();
+    fetchWeatherForecast();
   </script>
 </body>
 </html>
