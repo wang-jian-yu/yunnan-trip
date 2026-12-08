@@ -921,6 +921,16 @@
       font-weight: 500;
     }
 
+    .card .card,
+    .card .spot-card {
+      background: var(--surface-soft);
+      box-shadow: none;
+    }
+
+    .card .sticky-note {
+      box-shadow: none;
+    }
+
     @media print {
       .topbar, .edit-only, button { display: none !important; }
       body { background: #fff; }
@@ -962,7 +972,7 @@
 
     <main class="container">
       <!-- 1. 交通与住宿总览 -->
-      <section id="sec-overview">
+      <section class="card" id="sec-overview">
         <div class="section-header" style="margin-bottom:0;">
           <h2 class="section-title" style="cursor:pointer;" onclick="toggleModule('overview')">🧭 交通衔接 · 住宿便签 · 核心提醒</h2>
           <button class="collapse-btn open" id="btn-overview" onclick="toggleModule('overview')"><span class="chevron">▾</span> <span class="label">收起</span></button>
@@ -1026,7 +1036,7 @@
     </section>
 
     <!-- 2. 全程核心景点详情（丽江 + 香格里拉平等展开） -->
-    <section id="sec-spots">
+    <section class="card" id="sec-spots">
       <div class="section-header" style="margin-bottom:0;">
         <h2 class="section-title" style="cursor:pointer;" onclick="toggleModule('spots')">📍 每日核心景点详情（丽江 + 香格里拉全览）</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
